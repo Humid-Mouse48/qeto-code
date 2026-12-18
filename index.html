@@ -776,31 +776,6 @@
     body.burger-blocks .blk .ib { color: #1d1530; opacity: .45; }
     body.burger-blocks .blk .ib:hover { background: rgba(255,255,255,.3); color: #1d1530; }
   
-    /* ---- Standard chunky blocks: same visual weight, no food-shaped styling ---- */
-    body:not(.burger-blocks) .palette { padding: 10px 8px; }
-    body:not(.burger-blocks) .pal-cat { font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text-primary); margin: 12px 2px 5px; }
-    body:not(.burger-blocks) .pal-item {
-      background: var(--c); color: #1d1530; font-weight: 600; border: none; border-radius: 8px;
-      padding: 6px 10px; box-shadow: 0 2px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25);
-      transition: transform .08s, filter .12s;
-    }
-    body:not(.burger-blocks) .pal-item:hover { background: var(--c); color: #1d1530; filter: brightness(1.08); transform: translateY(-1px); }
-    body:not(.burger-blocks) .blocks-list { padding: 14px 16px; font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif; }
-    body:not(.burger-blocks) .blk {
-      background: var(--c); color: #1d1530; border-left: none; border-radius: 10px; padding: 6px 10px; margin-bottom: 7px;
-      box-shadow: 0 2px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.28);
-    }
-    body:not(.burger-blocks) .blk.sel { outline: 2px solid #fff; outline-offset: 1px; }
-    body:not(.burger-blocks) .blk-fixed { border-radius: 10px; padding: 7px 12px; }
-    body:not(.burger-blocks) .blk .chip { background: transparent; padding: 0 2px; color: inherit; font-weight: 700; font-size: 12.5px; }
-    body:not(.burger-blocks) .blk input {
-      background: rgba(255,255,255,.93); color: #1d1530; border: none; border-radius: 7px;
-      padding: 3px 11px; box-shadow: inset 0 1px 3px rgba(0,0,0,.3);
-    }
-    body:not(.burger-blocks) .blk input:focus { outline: 2px solid rgba(29,21,48,.55); }
-    body:not(.burger-blocks) .blk .ib { color: #1d1530; opacity: .45; }
-    body:not(.burger-blocks) .blk .ib:hover { background: rgba(255,255,255,.3); color: #1d1530; }
-
     /* ---- Burger blocks: start = top bun, end = bottom bun, the rest are fillings ---- */
     body.burger-blocks .blocks-list { max-width: 640px; }
     body.burger-blocks .blk { margin-bottom: 2px; }
@@ -825,23 +800,73 @@
     /* ketchup = lines Qeto can't read */
     body.burger-blocks .blk.ce5484d { background: #cf2f26; color: #fff1e0; border-radius: 8px; }
     body.burger-blocks .blk.c9966ff .ib, body.burger-blocks .blk.cff8c1a .ib, body.burger-blocks .blk.ce5484d .ib { color: #fff1e0; }
-    /* buns */
-    body.burger-blocks .blk.bun-top {
+    /* Normal mode: exactly the burger shapes and spacing, normal colors, no seeds or dents */
+    body:not(.burger-blocks) .palette { padding: 10px 8px; }
+    body:not(.burger-blocks) .pal-cat { font-size: 12px; margin: 12px 2px 5px; }
+    body:not(.burger-blocks) .pal-item { border-radius: 8px; padding: 6px 10px; }
+    body:not(.burger-blocks) .blocks-list { padding: 14px 16px; max-width: 640px; }
+    body:not(.burger-blocks) .blk { border-radius: 10px; padding: 6px 10px; margin-bottom: 2px; }
+    body:not(.burger-blocks) .blk.sel { outline: 2px solid #fff; outline-offset: 1px; }
+    body:not(.burger-blocks) .blk .chip { padding: 0 2px; font-weight: 700; font-size: 12.5px; }
+    body:not(.burger-blocks) .blk input { border-radius: 999px; padding: 3px 11px; }
+    body:not(.burger-blocks) .blk.ce5b13a { border-radius: 4px 4px 12px 12px / 4px 4px 16px 16px; }
+    body:not(.burger-blocks) .blk.c4c97ff { border-radius: 14px 8px 16px 9px / 9px 14px 9px 16px; }
+    body:not(.burger-blocks) .blk.c9966ff { border-radius: 14px; }
+    body:not(.burger-blocks) .blk.cff8c1a { border-radius: 999px; }
+    body:not(.burger-blocks) .blk.c59c059 { border-radius: 999px; }
+    body:not(.burger-blocks) .blk.c8a8a8a { border-radius: 999px; }
+    body:not(.burger-blocks) .blk.ce5484d { border-radius: 8px; }
+    body:not(.burger-blocks) .blk.cff8c1a { padding-left: 16px; }
+
+    /* Normal mode: solid category color fill instead of dark insides and a colored side edge */
+    body:not(.burger-blocks) .blk { background: var(--c); border-left: none; color: #1d1530; box-shadow: 0 2px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.28); }
+    body:not(.burger-blocks) .blk .chip { background: transparent; color: inherit; }
+    body:not(.burger-blocks) .blk input { background: rgba(255,255,255,.93); color: #1d1530; border: none; box-shadow: inset 0 1px 3px rgba(0,0,0,.3); }
+    body:not(.burger-blocks) .blk input:focus { outline: 2px solid rgba(29,21,48,.55); }
+    body:not(.burger-blocks) .blk .ib { color: #1d1530; opacity: .45; }
+    body:not(.burger-blocks) .blk .ib:hover { background: rgba(255,255,255,.3); color: #1d1530; }
+    body:not(.burger-blocks) .pal-item { background: var(--c); color: #1d1530; border: none; font-weight: 600; box-shadow: 0 2px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); }
+    body:not(.burger-blocks) .pal-item:hover { background: var(--c); color: #1d1530; filter: brightness(1.08); }
+
+    /* Start and end blocks: bun-colored, rounded on one side. The end block is the start block rotated 180deg. */
+    body .blk.blk-fixed.bun-top,
+    body .blk.blk-fixed.bun-bot {
+      position: relative; isolation: isolate; background: transparent; border-left: none; border-radius: 0;
+      box-shadow: none; color: #4a2a0f;
+    }
+    body .blk.blk-fixed.bun-top { padding: 20px 30px 7px; margin-top: 6px; }
+    body .blk.blk-fixed.bun-bot { padding: 7px 30px 20px; margin-bottom: 12px; }
+    body .blk.blk-fixed.bun-top::before,
+    body .blk.blk-fixed.bun-bot::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(rgba(255,255,255,.28), transparent 45%), linear-gradient(#e6a64b, #c9822f);
+      border-radius: 80px 80px 10px 10px / 46px 46px 10px 10px; box-shadow: 0 2px 0 rgba(0,0,0,.35);
+    }
+    body:not(.burger-blocks) .blk.blk-fixed.bun-top::before,
+    body:not(.burger-blocks) .blk.blk-fixed.bun-bot::before { background: var(--c); }
+    /* Burger Style on: golden buns with sesame seeds */
+    body.burger-blocks .blk.blk-fixed.bun-top::before,
+    body.burger-blocks .blk.blk-fixed.bun-bot::before {
       background:
-        radial-gradient(ellipse 4px 2.5px at 18% 38%, #fff0cc 95%, transparent) ,
+        radial-gradient(ellipse 4px 2.5px at 18% 38%, #fff0cc 95%, transparent),
         radial-gradient(ellipse 4px 2.5px at 36% 24%, #fff0cc 95%, transparent),
         radial-gradient(ellipse 4px 2.5px at 55% 42%, #fff0cc 95%, transparent),
         radial-gradient(ellipse 4px 2.5px at 74% 26%, #fff0cc 95%, transparent),
         radial-gradient(ellipse 4px 2.5px at 88% 44%, #fff0cc 95%, transparent),
         linear-gradient(#f2b765, #d98b36);
-      color: #4a2a0f; border-radius: 80px 80px 10px 10px / 46px 46px 10px 10px;
-      padding: 16px 26px 7px; margin-top: 4px;
     }
-    body.burger-blocks .blk.bun-bot {
-      background: linear-gradient(#e49d4a, #c27a2c); color: #4a2a0f;
-      border-radius: 10px 10px 34px 34px / 10px 10px 26px 26px; padding: 7px 26px 14px; margin-bottom: 10px;
-    }
-  </style>
+    body .blk.blk-fixed.bun-bot::before { transform: rotate(180deg); }
+    body .blk.blk-fixed.bun-top .chip,
+    body .blk.blk-fixed.bun-bot .chip { background: transparent; color: inherit; padding: 0; font-size: 13px; font-weight: 700; }
+  
+    .asset-item { display: flex; align-items: center; gap: 6px; padding: 3px 12px; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+    .asset-item:hover { background: var(--bg-hover); color: var(--text-bright); }
+    .asset-item img { width: 18px; height: 18px; object-fit: cover; border-radius: 3px; }
+    .asset-item .ico { width: 18px; text-align: center; }
+    .asset-item .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .asset-empty { padding: 6px 12px; font-size: 11.5px; color: var(--text-muted); }
+    #view-explorer.drop { outline: 2px dashed var(--accent); outline-offset: -4px; }
+</style>
 </head>
 <body>
   <!-- Title Bar -->
@@ -858,6 +883,8 @@
           <path d="M14.5 14.5 L20.5 20.5" stroke="url(#qeto-grad)" stroke-width="3" stroke-linecap="round"/>
         </svg> Qeto Code</span>
       <button type="button" class="btn" id="btn-export" title="Export active .qeto file">Export .qeto</button>
+      <button type="button" class="btn" id="btn-assets" title="Pick images and 3D models (.glb, .gltf, .obj) so scripts can use them by file name">Add Files</button><input type="file" id="assets-input" multiple hidden />
+      <button type="button" class="btn" id="btn-export-zip" title="Download a ZIP with index.html, compiler.js, all your scripts and your files">Export ZIP</button>
       <button type="button" class="btn" id="btn-package" title="Download a ready-to-build desktop (.exe/.app) and Android (.apk) project">Package App</button>
       <button type="button" class="btn" id="btn-export-html" title="Download active script as standalone playable HTML">Download HTML</button>
       <input type="file" id="file-input" accept=".qeto,.txt" multiple hidden />
@@ -901,6 +928,11 @@
           <span>▾ QETO WORKSPACE</span>
         </div>
         <ul class="file-list" id="file-list"></ul>
+        <div class="explorer-section-title">
+          <span>▾ FILES (images, videos, 3D models)</span>
+          <button type="button" class="icon-btn" id="files-add-btn" title="Add files (or drop them here)">+</button>
+        </div>
+        <ul class="file-list" id="asset-list"></ul>
       </div>
 
       <div id="view-settings" class="sidebar-view" style="display:none;">
@@ -1088,7 +1120,7 @@
     }
 
     function highlightQeto(code) {
-      const tokenPattern = /(\{start\}|\{end\})|(\{\[(?:create-(?:image|text|button|input|box|grid|scene|3d|camera)|center-image|model|end-model)\])|(\{\[(?:[a-z0-9]+(?:-arrow)?-key-(?:pressed|held|released)|tick|(?:every|after) [\d.]+(?:ms|s)?|(?:when|equals) [^\]]+|offscreen "[^"]*"|(?:click|change) "[^"]*"|mouse-(?:clicked|held|released)|touch "[^"]*" "[^"]*")\]\})|\((move|rotate|resize|set-position|hide|show|remove|spawn|move3d|place3d|rotate3d|scale3d|color3d|look-at|camera|fov|show3d|hide3d|remove3d|set-text|set-value|read|style|set|add|random|set-image|clamp|open|alert|beep|log)\b|\b(name|x|y|angle|deg|width|height|color|background|size|radius|padding|opacity)(?==|:)|("[^"]*")|(:)(-?\d+(?:\.\d+)?)/g;
+      const tokenPattern = /(\{start\}|\{end\})|(\{\[(?:create-(?:image|text|button|input|box|grid|scene|3d|camera|video)|center-image|model|end-model)\])|(\{\[(?:[a-z0-9]+(?:-arrow)?-key-(?:pressed|held|released)|tick|(?:every|after) [\d.]+(?:ms|s)?|(?:when|equals) [^\]]+|offscreen "[^"]*"|(?:click|change|ends) "[^"]*"|mouse-(?:clicked|held|released)|touch(?:3d)? "[^"]*" "[^"]*")\]\})|\((move|rotate|resize|set-position|hide|show|remove|spawn|move3d|place3d|rotate3d|scale3d|color3d|look-at|camera|fov|show3d|hide3d|remove3d|speed3d|gravity3d|jump3d|attach|follow3d|save|load|page|set-title|speed|gravity|jump|bounce|solid|follow|restart|stop|goto-script|play|pause|volume|loop|mute|seek|set-text|set-value|read|style|set|add|random|set-image|clamp|open|alert|beep|log)\b|\b(name|x|y|angle|deg|width|height|color|background|size|radius|padding|opacity)(?==|:)|("[^"]*")|(:)(-?\d+(?:\.\d+)?)/g;
       let result = "";
       let lastIndex = 0;
       let match;
@@ -1158,9 +1190,9 @@
       const sprites = {}, vars = {}, binds = [], held = new Set();
       let mouseHeld = false;
       const objs3 = {}, models = {}, defCam = { kind: "camera", pos: [0, 0, -5], yaw: 0, pitch: 0, fov: 60 };
-      let scene = null, cam = null;
+      let scene = null, cam = null, lastCode = "", lastName = "", scriptsMap = {};
       let raf = 0, dirty = false, last = 0, audio = null, uid = 0, ctx = null;
-      const KNOWN = ["move","set-position","rotate","resize","hide","show","remove","set-text","set-value","read","style","set","add","random","set-image","clamp","open","alert","beep","log","spawn","move3d","place3d","rotate3d","scale3d","color3d","look-at","camera","fov","show3d","hide3d","remove3d"];
+      const KNOWN = ["move","set-position","rotate","resize","hide","show","remove","set-text","set-value","read","style","set","add","random","set-image","clamp","open","alert","beep","log","spawn","move3d","place3d","rotate3d","scale3d","color3d","look-at","camera","fov","show3d","hide3d","remove3d","save","load","page","set-title","speed","gravity","jump","bounce","solid","follow","restart","stop","speed3d","gravity3d","jump3d","attach","follow3d","play","pause","volume","loop","mute","seek","goto-script"];
       const KEYS = { "right-arrow": "arrowright", "left-arrow": "arrowleft", "up-arrow": "arrowup", "down-arrow": "arrowdown", "space": " " };
       const log = (m, t) => { if (onLog) onLog(m, t || "info"); };
       const interp = t => String(t).replace(/\$([A-Za-z_]\w*)/g, (_, n) => (n in vars ? vars[n] : 0));
@@ -1208,8 +1240,11 @@
         let el;
         if (kind === "image") {
           el = document.createElement("img");
-          el.alt = name; el.src = content;
+          el.alt = name; el.src = assetUrl(content);
           el.onerror = () => { el.onerror = null; el.src = svgFallback; };
+        } else if (kind === "video") {
+          el = document.createElement("video");
+          el.src = assetUrl(content); el.playsInline = true; el.preload = "auto";
         } else if (kind === "button") el = document.createElement("button");
         else if (kind === "input") { el = document.createElement("input"); el.placeholder = content; }
         else el = document.createElement("div");
@@ -1223,6 +1258,7 @@
           el.style.font = "16px -apple-system, Segoe UI, Roboto, sans-serif";
           el.style.color = color;
           if (kind === "text") { el.style.whiteSpace = "nowrap"; el.style.userSelect = "none"; }
+          if (kind === "video") { sp.width = 320; sp.height = 180; el.style.background = "#000"; el.style.objectFit = "contain"; }
           if (kind === "box") { sp.width = 80; sp.height = 80; el.style.background = "#8b5cf6"; el.style.borderRadius = "6px"; }
           if (kind === "button") {
             Object.assign(el.style, { padding: "6px 14px", cursor: "pointer", background: "#8b5cf6", color: "#fff", border: "none", borderRadius: "6px" });
@@ -1244,6 +1280,7 @@
         }
         el.addEventListener("click", () => fire("click", name));
         el.addEventListener("input", () => fire("change", name));
+        if (kind === "video") el.addEventListener("ended", () => fire("ends", name));
         container.appendChild(el);
         sprites[name] = sp;
         sync(sp);
@@ -1317,6 +1354,103 @@
         }
         return rgbCache[str];
       }
+      const fileModels = {}, fileLoading = {};
+      const isFile = n => /\.(glb|gltf|obj)(\?.*)?$/i.test(n) || n.indexOf("data:") === 0;
+      const assetUrl = n => {
+        const A = window.QETO_ASSETS || {}, b = String(n).split("/").pop();
+        if (A[n]) return A[n];
+        if (A[b]) return A[b];
+        return window.QETO_BASE && !/^(https?:|data:|blob:|\/|assets\/)/i.test(n) ? window.QETO_BASE + n : n;
+      };
+      function norm(m) {
+        const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+        m.v.forEach(p => p.forEach((x, k) => { lo[k] = Math.min(lo[k], x); hi[k] = Math.max(hi[k], x); }));
+        const ext = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) || 1;
+        m.v = m.v.map(p => p.map((x, k) => (x - (lo[k] + hi[k]) / 2) / ext));
+        if (m.f.length > 8000) log("Model has " + m.f.length + " faces. It may run slowly.", "info");
+        return m;
+      }
+      function parseObj(text) {
+        const m = { v: [], f: [], col: null };
+        text.split(/\r?\n/).forEach(l => {
+          const t = l.trim().split(/\s+/);
+          if (t[0] === "v") m.v.push([Number(t[1]), Number(t[2]), Number(t[3])]);
+          else if (t[0] === "f") {
+            const ix = t.slice(1).map(x => { const n = parseInt(x.split("/")[0], 10); return n < 0 ? m.v.length + n : n - 1; });
+            if (ix.length >= 3) m.f.push({ i: ix, c: null });
+          }
+        });
+        return norm(m);
+      }
+      function parseGltf(buf) {
+        let json, bin;
+        const dv = new DataView(buf);
+        if (dv.getUint32(0, true) === 0x46546C67) {
+          let off = 12;
+          while (off < buf.byteLength) {
+            const len = dv.getUint32(off, true), type = dv.getUint32(off + 4, true), chunk = buf.slice(off + 8, off + 8 + len);
+            if (type === 0x4E4F534A) json = JSON.parse(new TextDecoder().decode(chunk));
+            else if (type === 0x004E4942) bin = chunk;
+            off += 8 + len;
+          }
+        } else json = JSON.parse(new TextDecoder().decode(buf));
+        const buffers = (json.buffers || []).map((b, i) => {
+          if (i === 0 && bin) return bin;
+          if (b.uri && b.uri.indexOf("data:") === 0) {
+            const raw = atob(b.uri.split(",")[1]), u = new Uint8Array(raw.length);
+            for (let k = 0; k < raw.length; k++) u[k] = raw.charCodeAt(k);
+            return u.buffer;
+          }
+          throw new Error("this .gltf uses a separate .bin file. Use a .glb instead");
+        });
+        const acc = i => {
+          const a = json.accessors[i], bv = json.bufferViews[a.bufferView], d = new DataView(buffers[bv.buffer]);
+          const n = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[a.type];
+          const sz = { 5126: 4, 5125: 4, 5123: 2, 5121: 1, 5122: 2, 5120: 1 }[a.componentType];
+          const fn = { 5126: "getFloat32", 5125: "getUint32", 5123: "getUint16", 5121: "getUint8", 5122: "getInt16", 5120: "getInt8" }[a.componentType];
+          const base = (bv.byteOffset || 0) + (a.byteOffset || 0), stride = bv.byteStride || n * sz, out = [];
+          for (let k = 0; k < a.count; k++) {
+            const row = [];
+            for (let c = 0; c < n; c++) row.push(d[fn](base + k * stride + c * sz, true));
+            out.push(n === 1 ? row[0] : row);
+          }
+          return out;
+        };
+        const mul = (a, b) => { const r = []; for (let c = 0; c < 4; c++) for (let q = 0; q < 4; q++) { let t = 0; for (let k = 0; k < 4; k++) t += a[k * 4 + q] * b[c * 4 + k]; r[c * 4 + q] = t; } return r; };
+        const local = n => {
+          if (n.matrix) return n.matrix;
+          const t = n.translation || [0, 0, 0], q = n.rotation || [0, 0, 0, 1], s = n.scale || [1, 1, 1];
+          const x = q[0], y = q[1], z = q[2], w = q[3];
+          return [(1 - 2 * (y * y + z * z)) * s[0], 2 * (x * y + z * w) * s[0], 2 * (x * z - y * w) * s[0], 0,
+            2 * (x * y - z * w) * s[1], (1 - 2 * (x * x + z * z)) * s[1], 2 * (y * z + x * w) * s[1], 0,
+            2 * (x * z + y * w) * s[2], 2 * (y * z - x * w) * s[2], (1 - 2 * (x * x + y * y)) * s[2], 0, t[0], t[1], t[2], 1];
+        };
+        const model = { v: [], f: [], col: null };
+        const addMesh = (mesh, m) => mesh.primitives.forEach(p => {
+          if (p.mode !== undefined && p.mode !== 4) return;
+          const pos = acc(p.attributes.POSITION), idx = p.indices !== undefined ? acc(p.indices) : pos.map((_, i) => i), base = model.v.length;
+          pos.forEach(v => model.v.push([m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12], m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13], -(m[2] * v[0] + m[6] * v[1] + m[10] * v[2] + m[14])]));
+          const mat = p.material !== undefined && json.materials ? json.materials[p.material] : null;
+          const bc = mat && mat.pbrMetallicRoughness && mat.pbrMetallicRoughness.baseColorFactor;
+          const col = bc ? "rgb(" + bc.slice(0, 3).map(c => Math.round(Math.pow(c, 1 / 2.2) * 255)).join(",") + ")" : null;
+          for (let t = 0; t + 2 < idx.length; t += 3) model.f.push({ i: [base + idx[t], base + idx[t + 1], base + idx[t + 2]], c: col });
+        });
+        const visit = (ni, parent) => {
+          const n = json.nodes[ni], m = mul(parent, local(n));
+          if (n.mesh !== undefined) addMesh(json.meshes[n.mesh], m);
+          (n.children || []).forEach(c => visit(c, m));
+        };
+        const sc = (json.scenes && json.scenes[json.scene || 0]) || { nodes: [0] };
+        (sc.nodes || [0]).forEach(ni => visit(ni, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
+        if (!model.f.length) throw new Error("no triangles found");
+        return norm(model);
+      }
+      function loadFile(src) {
+        fileLoading[src] = 1;
+        fetch(assetUrl(src)).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return /\.obj(\?.*)?$/i.test(src) ? r.text() : r.arrayBuffer(); })
+          .then(d => { fileModels[src] = typeof d === "string" ? parseObj(d) : parseGltf(d); log('Loaded model "' + src + '".', "ok"); })
+          .catch(e => { delete fileLoading[src]; log('Could not load model "' + src + '" (' + e.message + "). If you opened this page from a folder, press Add Files and pick the model.", "err"); });
+      }
       function ensureScene(bg) {
         if (!scene) {
           const el = document.createElement("canvas");
@@ -1331,14 +1465,15 @@
         ensureScene(kind === "scene" ? content : null);
         if (kind === "scene") {
         } else if (kind === "camera") {
-          objs3[name] = { kind: "camera", pos: [0, 0, -5], yaw: 0, pitch: 0, fov: Number(content) || 60 };
+          objs3[name] = { kind: "camera", key: name, pos: [0, 0, -5], yaw: 0, pitch: 0, fov: Number(content) || 60 };
           if (!cam) cam = objs3[name];
         } else {
-          objs3[name] = { kind: "mesh", mname: content, pos: [0, 0, 0], rot: [0, 0, 0], scale: 1, color: null, visible: true };
+          objs3[name] = { kind: "mesh", key: name, mname: content, pos: [0, 0, 0], rot: [0, 0, 0], scale: 1, color: null, visible: true };
+          if (isFile(content) && !fileModels[content] && !fileLoading[content]) loadFile(content);
         }
       }
       function run3(a) {
-        const P = a.pos, K = a.kw, c = a.cmd, n = nm(P[0]), o = objs3[n];
+        const P = a.pos, K = a.kw, c = a.cmd, n = nm(P[0]), o = (ctx && n in ctx) ? ctx[n] : objs3[n];
         if (!o) { log('Unknown 3D object "' + n + '" in (' + c + ").", "err"); return; }
         const g = k => (K[k] === undefined ? 0 : num(K[k]));
         if (c === "camera") { if (o.kind === "camera") cam = o; else log('"' + n + '" is not a camera.', "err"); }
@@ -1358,7 +1493,15 @@
         else if (c === "color3d") o.color = String(rv(P[1]));
         else if (c === "show3d") o.visible = true;
         else if (c === "hide3d") o.visible = false;
-        else if (c === "remove3d") { delete objs3[n]; if (cam === o) cam = null; }
+        else if (c === "speed3d") o.v = [g("x"), g("y"), g("z")];
+        else if (c === "gravity3d") o.g = num(P[1]);
+        else if (c === "jump3d") { if (o.grounded) { o.v = o.v || [0, 0, 0]; o.v[1] = num(P[1]); o.grounded = false; } }
+        else if (c === "attach") { const t = objs3[nm(P[1])]; o.attach = t ? { t, off: [g("x"), g("y"), g("z")] } : null; }
+        else if (c === "follow3d") {
+          const t = objs3[nm(P[1])], v = num(P[2]) || 0.05;
+          if (t) { const d = [t.pos[0] - o.pos[0], t.pos[1] - o.pos[1], t.pos[2] - o.pos[2]], l = Math.hypot(d[0], d[1], d[2]); o.pos = l > v ? o.pos.map((x, i) => x + d[i] / l * v) : t.pos.slice(); }
+        }
+        else if (c === "remove3d") { delete objs3[o.key || n]; if (cam === o) cam = null; }
         else if (c === "look-at") {
           const t = (P[1] !== undefined && objs3[nm(P[1])]) ? objs3[nm(P[1])].pos : [g("x"), g("y"), g("z")];
           const dx = t[0] - o.pos[0], dy = t[1] - o.pos[1], dz = t[2] - o.pos[2];
@@ -1368,6 +1511,7 @@
       }
       function draw() {
         if (!scene) return;
+        Object.keys(objs3).forEach(k => { const o = objs3[k]; if (o.attach) o.pos = [o.attach.t.pos[0] + o.attach.off[0], o.attach.t.pos[1] + o.attach.off[1], o.attach.t.pos[2] + o.attach.off[2]]; });
         const bd = getBounds(), W = Math.round(bd.width), H = Math.round(bd.height), g = scene.g;
         if (scene.el.width !== W || scene.el.height !== H) { scene.el.width = W; scene.el.height = H; }
         g.clearRect(0, 0, W, H);
@@ -1379,7 +1523,7 @@
         Object.keys(objs3).forEach(k => {
           const o = objs3[k];
           if (o.kind !== "mesh" || !o.visible) return;
-          const model = models[o.mname] || prims[o.mname];
+          const model = models[o.mname] || fileModels[o.mname] || prims[o.mname];
           if (!model) return;
           const ax = Math.sin(o.rot[0] * D), bx = Math.cos(o.rot[0] * D), ay = Math.sin(o.rot[1] * D), by = Math.cos(o.rot[1] * D), az = Math.sin(o.rot[2] * D), bz = Math.cos(o.rot[2] * D);
           const wv = model.v.map(v => {
@@ -1411,6 +1555,41 @@
           g.beginPath();
           f.pts.forEach((p, i) => { const x = W / 2 + p[0] / p[2] * sc, y = H / 2 - p[1] / p[2] * sc; if (i) g.lineTo(x, y); else g.moveTo(x, y); });
           g.closePath(); g.fillStyle = f.col; g.strokeStyle = f.col; g.lineWidth = 1; g.fill(); g.stroke();
+        });
+      }
+      function physics() {
+        const bd = getBounds(), all = Object.keys(sprites).map(k => sprites[k]);
+        all.forEach(sp => {
+          if (!sp.vx && !sp.vy && !sp.g) return;
+          if (sp.g) sp.vy = (sp.vy || 0) + sp.g;
+          sp.x += sp.vx || 0;
+          const prev = sp.y + size(sp).h;
+          sp.y += sp.vy || 0;
+          const z = size(sp);
+          sp.grounded = false;
+          all.forEach(o => {
+            if (!o.solid || o === sp || !o.visible || !(sp.vy >= 0)) return;
+            const q = size(o);
+            if (sp.x < o.x + q.w && sp.x + z.w > o.x && prev <= o.y + 1 && sp.y + z.h >= o.y) { sp.y = o.y - z.h; sp.vy = 0; sp.grounded = true; }
+          });
+          if (sp.g && sp.y + z.h >= bd.height) { sp.y = bd.height - z.h; sp.vy = 0; sp.grounded = true; }
+          if (sp.bounce) {
+            if (sp.x < 0) { sp.x = 0; sp.vx = Math.abs(sp.vx); }
+            if (sp.x + z.w > bd.width) { sp.x = bd.width - z.w; sp.vx = -Math.abs(sp.vx); }
+            if (sp.y < 0) { sp.y = 0; sp.vy = Math.abs(sp.vy); }
+            if (!sp.g && sp.y + z.h > bd.height) { sp.y = bd.height - z.h; sp.vy = -Math.abs(sp.vy); }
+          }
+          sync(sp);
+        });
+        Object.keys(objs3).forEach(k => {
+          const o = objs3[k];
+          if (!o.v && !o.g) return;
+          o.v = o.v || [0, 0, 0];
+          if (o.g) o.v[1] -= o.g;
+          o.pos = o.pos.map((x, i) => x + o.v[i]);
+          o.grounded = false;
+          const half = o.kind === "mesh" ? 0.5 * o.scale : 0;
+          if (o.g && o.pos[1] - half <= 0) { o.pos[1] = half; o.v[1] = 0; o.grounded = true; }
         });
       }
       function updateStage() { const bd = getBounds(); vars.stage_w = Math.round(bd.width); vars.stage_h = Math.round(bd.height); }
@@ -1453,7 +1632,21 @@
           } catch (e) {}
           return;
         }
-        if (/3d$|^(look-at|camera|fov)$/.test(c)) { run3(a); return; }
+        if (c === "save") { try { localStorage.setItem("qeto:" + nm(P[0]), JSON.stringify(rv(P[1]))); } catch (e) {} return; }
+        if (c === "load") { try { const raw = localStorage.getItem("qeto:" + nm(P[1])); if (raw !== null) vars[P[0]] = JSON.parse(raw); } catch (e) {} dirty = true; return; }
+        if (c === "page") {
+          const pg = String(nm(P[0]));
+          Object.keys(sprites).forEach(k => { const i = k.indexOf("/"); if (i > 0) { sprites[k].visible = k.slice(0, i) === pg; sync(sprites[k]); } });
+          return;
+        }
+        if (c === "set-title") { document.title = String(rv(P[0])); return; }
+        if (c === "goto-script") {
+          const want = String(nm(P[0])), key = Object.keys(scriptsMap).find(k => k === want || k === want + ".qeto");
+          if (!key) { log('No script named "' + want + '" in this project.', "err"); return; }
+          setTimeout(() => load(scriptsMap[key], key), 0); return;
+        }
+        if (c === "restart") { setTimeout(() => load(lastCode, lastName), 0); return; }
+        if (/3d$|^(look-at|camera|fov|attach)$/.test(c)) { run3(a); return; }
         if (c === "spawn") { spawn(nm(P[0]), K, kn); return; }
         const n = nm(P[0]), list = targets(n);
         if (!list.length) { log('Unknown element "' + n + '" in (' + c + ").", "err"); return; }
@@ -1476,7 +1669,23 @@
         else if (c === "set-value") sp.el.value = String(rv(P[1]));
         else if (c === "read") { const v = sp.el.value; vars[P[1]] = (v !== "" && !isNaN(Number(v))) ? Number(v) : v; dirty = true; }
         else if (c === "style") Object.keys(K).forEach(k => applyStyle(sp.el, k, rv(K[k])));
-        else if (c === "set-image") sp.el.src = String(rv(P[1]));
+        else if (c === "set-image") sp.el.src = assetUrl(String(rv(P[1])));
+        else if (c === "play") { const pr = sp.el.play && sp.el.play(); if (pr && pr.catch) pr.catch(() => log("The browser blocked autoplay. Start playback from a key press or click.", "info")); }
+        else if (c === "pause") { if (sp.el.pause) sp.el.pause(); }
+        else if (c === "volume") sp.el.volume = Math.max(0, Math.min(1, num(P[1])));
+        else if (c === "loop") sp.el.loop = true;
+        else if (c === "mute") sp.el.muted = true;
+        else if (c === "seek") sp.el.currentTime = num(P[1]);
+        else if (c === "speed") { sp.vx = kn("x"); sp.vy = kn("y"); }
+        else if (c === "stop") { sp.vx = 0; sp.vy = 0; }
+        else if (c === "gravity") sp.g = num(P[1]);
+        else if (c === "bounce") sp.bounce = true;
+        else if (c === "solid") sp.solid = true;
+        else if (c === "jump") { if (sp.grounded) { sp.vy = -num(P[1]); sp.grounded = false; } }
+        else if (c === "follow") {
+          const t = targets(nm(P[1]))[0], v = num(P[2]) || 1;
+          if (t) { const dx = t.x - sp.x, dy = t.y - sp.y, d = Math.hypot(dx, dy); if (d > v) { sp.x += dx / d * v; sp.y += dy / d * v; } else { sp.x = t.x; sp.y = t.y; } }
+        }
         else if (c === "clamp") {
           const bd = getBounds(), z = size(sp);
           sp.x = Math.min(Math.max(0, sp.x), Math.max(0, bd.width - z.w));
@@ -1492,6 +1701,7 @@
       function step(now) {
         raf = requestAnimationFrame(step);
         updateStage();
+        physics();
         const dt = last ? now - last : 0; last = now;
         held.forEach(k => binds.forEach(b => { if (b.mode === "held" && b.key === k) exec(b); }));
         if (mouseHeld) binds.filter(b => b.mode === "mouse-held").forEach(exec);
@@ -1506,6 +1716,13 @@
                 ctx = { "@a": x, "@b": y }; exec(b); ctx = null;
               }
             }));
+          }
+          else if (b.mode === "touch3d") {
+            const x = objs3[b.target], y = objs3[b.t2];
+            if (x && y && x !== y && x.visible !== false && y.visible !== false) {
+              const r = 0.5 * (x.scale || 1) + 0.5 * (y.scale || 1);
+              if (Math.hypot(x.pos[0] - y.pos[0], x.pos[1] - y.pos[1], x.pos[2] - y.pos[2]) < r) { ctx = { "@a": x, "@b": y }; exec(b); ctx = null; }
+            }
           }
           else if (b.mode === "offscreen") {
             const bd = getBounds();
@@ -1522,6 +1739,7 @@
       }
 
       function load(rawCode, scriptName) {
+        lastCode = rawCode; lastName = scriptName;
         cancelAnimationFrame(raf); last = 0; dirty = false;
         container.querySelectorAll(".qeto-sprite, .sprite").forEach(el => el.remove());
         Object.keys(sprites).forEach(k => delete sprites[k]);
@@ -1555,7 +1773,7 @@
           const mm = line.match(/^\{\[model\]\s*name="([^"]+)"\}$/);
           if (mm) { mdl = { name: mm[1], v: [], f: [], col: null }; continue; }
           let m;
-          if ((m = line.match(/^\{\[create-(image|text|button|input|box|grid|scene|3d|camera)\]\s*name="([^"]+)"\}\s*:?\s*(.*)$/))) {
+          if ((m = line.match(/^\{\[create-(image|text|button|input|box|grid|scene|3d|camera|video)\]\s*name="([^"]+)"\}\s*:?\s*(.*)$/))) {
             create(m[1], m[2], m[3].trim());
             continue;
           }
@@ -1578,8 +1796,9 @@
             else if ((k = ev.match(/^(every|after)\s+(\d+(?:\.\d+)?)\s*(ms|s)?$/))) { bind.mode = k[1]; bind.ms = Math.max(16, Number(k[2]) * (k[3] === "s" ? 1000 : 1)); bind.acc = 0; }
             else if ((k = ev.match(/^equals\s+(\S+)\s+(\S+)$/))) { bind.mode = "when"; bind.when = parseCond(k[1] + "==" + k[2]); bind.was = false; }
             else if ((k = ev.match(/^when\s+(.+)$/))) { bind.mode = "when"; bind.when = parseCond(k[1]); bind.was = false; if (!bind.when) { log(scriptName + ": Bad condition -> " + k[1], "err"); continue; } }
+            else if ((k = ev.match(/^touch3d\s+"([^"]+)"\s+"([^"]+)"$/))) { bind.mode = "touch3d"; bind.target = k[1]; bind.t2 = k[2]; }
             else if ((k = ev.match(/^offscreen\s+"([^"]+)"$/))) { bind.mode = "offscreen"; bind.target = k[1]; }
-            else if ((k = ev.match(/^(click|change)\s+"([^"]+)"$/))) { bind.mode = k[1]; bind.target = k[2]; }
+            else if ((k = ev.match(/^(click|change|ends)\s+"([^"]+)"$/))) { bind.mode = k[1]; bind.target = k[2]; }
             else if ((k = ev.match(/^touch\s+"([^"]+)"\s+"([^"]+)"$/))) { bind.mode = "touch"; bind.target = k[1]; bind.t2 = k[2]; }
             else { log(scriptName + ": Unknown event -> " + ev, "err"); continue; }
             binds.push(bind);
@@ -1595,7 +1814,7 @@
         }
         Object.keys(objs3).forEach(k => {
           const o = objs3[k];
-          if (o.kind === "mesh" && !models[o.mname] && !prims[o.mname]) log('Unknown model "' + o.mname + '" (use cube, pyramid, plane, sphere or a {[model]} name).', "err");
+          if (o.kind === "mesh" && !models[o.mname] && !prims[o.mname] && !isFile(o.mname)) log('Unknown model "' + o.mname + '" (use cube, pyramid, plane, sphere or a {[model]} name).', "err");
         });
         refreshText();
         raf = requestAnimationFrame(step);
@@ -1626,7 +1845,7 @@
       function clearHeld() { held.clear(); mouseHeld = false; }
       function stepHeld() {}
 
-      return { load, handleKeyDown, handleKeyUp, clearHeld, stepHeld };
+      return { load, handleKeyDown, handleKeyUp, clearHeld, stepHeld, setScripts: o => { scriptsMap = o || {}; } };
     }
     const QETO_RUNTIME_ENGINE = createQetoRuntime.toString();
 
@@ -1700,7 +1919,7 @@
       const parts = [], central = [];
       let off = 0;
       files.forEach(f => {
-        const nm = enc.encode(f.name), d = enc.encode(f.data), cr = crc(d);
+        const nm = enc.encode(f.name), d = typeof f.data === "string" ? enc.encode(f.data) : f.data, cr = crc(d);
         const lh = new DataView(new ArrayBuffer(30));
         lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint32(14, cr, true);
         lh.setUint32(18, d.length, true); lh.setUint32(22, d.length, true); lh.setUint16(26, nm.length, true);
@@ -1920,6 +2139,10 @@
 
     function runQeto() {
       const current = getActiveScript();
+      const scriptMap = {};
+      scripts.forEach(sc => { scriptMap[sc.name] = sc.code; });
+      scriptMap[current.name] = editorEl.value;
+      stageRuntime.setScripts(scriptMap);
       const ok = stageRuntime.load(editorEl.value, current.name);
       statusStateEl.textContent = ok ? "● Running" : "✖ Syntax Error";
     }
@@ -2039,6 +2262,108 @@
       consoleEl.innerHTML = "";
     });
     document.getElementById("sidebar-new-btn").addEventListener("click", createNewScript);
+    window.QETO_ASSETS = window.QETO_ASSETS || {};
+    /* File manager: files live in this browser (IndexedDB) and are used by name in scripts */
+    const assetBlobs = {};
+    const dbReady = new Promise(res => {
+      try { const r = indexedDB.open("qeto-files", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); }
+    });
+    function dbDo(mode, fn) {
+      return dbReady.then(db => db && new Promise(res => { const tx = db.transaction("files", mode); fn(tx.objectStore("files")); tx.oncomplete = () => res(true); tx.onerror = () => res(false); }));
+    }
+    function addAsset(f) {
+      if (window.QETO_ASSETS[f.name]) URL.revokeObjectURL(window.QETO_ASSETS[f.name]);
+      window.QETO_ASSETS[f.name] = URL.createObjectURL(f);
+      assetBlobs[f.name] = f;
+      dbDo("readwrite", st => st.put(f, f.name));
+      renderAssets();
+    }
+    function removeAsset(n) {
+      URL.revokeObjectURL(window.QETO_ASSETS[n]);
+      delete window.QETO_ASSETS[n]; delete assetBlobs[n];
+      dbDo("readwrite", st => st.delete(n));
+      renderAssets();
+    }
+    function renderAssets() {
+      const ul = document.getElementById("asset-list");
+      ul.innerHTML = "";
+      const names = Object.keys(assetBlobs).sort();
+      if (!names.length) { const li = document.createElement("li"); li.className = "asset-empty"; li.textContent = "Drop files here or press +"; ul.appendChild(li); return; }
+      names.forEach(n => {
+        const li = document.createElement("li");
+        li.className = "asset-item"; li.title = "Click to copy the file name";
+        const ico = /\.(png|jpe?g|gif|webp|svg)$/i.test(n) ? Object.assign(document.createElement("img"), { src: window.QETO_ASSETS[n] }) : Object.assign(document.createElement("span"), { className: "ico", textContent: /\.(mp4|webm)$/i.test(n) ? "▶" : /\.(glb|gltf|obj)$/i.test(n) ? "◆" : "•" });
+        const nm = Object.assign(document.createElement("span"), { className: "nm", textContent: n });
+        const sz = Object.assign(document.createElement("span"), { textContent: Math.max(1, Math.round(assetBlobs[n].size / 1024)) + " KB" });
+        const x = Object.assign(document.createElement("button"), { type: "button", className: "icon-btn", textContent: "✕", title: "Remove" });
+        x.addEventListener("click", ev => { ev.stopPropagation(); removeAsset(n); });
+        li.addEventListener("click", () => { try { navigator.clipboard.writeText(n); logConsole("Copied " + n, "ok"); } catch (e) {} });
+        li.append(ico, nm, sz, x);
+        ul.appendChild(li);
+      });
+    }
+    dbReady.then(db => {
+      if (!db) { renderAssets(); return; }
+      const rq = db.transaction("files").objectStore("files").openCursor();
+      rq.onsuccess = () => {
+        const c = rq.result;
+        if (c) { window.QETO_ASSETS[c.key] = URL.createObjectURL(c.value); assetBlobs[c.key] = c.value; c.continue(); } else renderAssets();
+      };
+    });
+    const explorerEl = document.getElementById("view-explorer");
+    ["dragenter", "dragover"].forEach(t => explorerEl.addEventListener(t, e => { e.preventDefault(); explorerEl.classList.add("drop"); }));
+    ["dragleave", "drop"].forEach(t => explorerEl.addEventListener(t, e => { e.preventDefault(); explorerEl.classList.remove("drop"); }));
+    explorerEl.addEventListener("drop", e => { Array.from(e.dataTransfer.files).forEach(addAsset); });
+    document.getElementById("files-add-btn").addEventListener("click", () => document.getElementById("assets-input").click());
+
+    /* Export ZIP: index.html + compiler.js (shared engine) + project.js (scripts) + assets/ */
+    const QETO_BOOT = [
+      "(function () {",
+      "  function start() {",
+      "    var P = window.QETO_PROJECT;",
+      '    if (!P) { document.body.textContent = "project.js is missing."; return; }',
+      "    var rt = createQetoRuntime(document.body, function () { return { width: window.innerWidth, height: window.innerHeight }; }, null);",
+      "    rt.setScripts(P.scripts);",
+      "    rt.load(P.scripts[P.entry], P.entry);",
+      '    window.addEventListener("keydown", rt.handleKeyDown);',
+      '    window.addEventListener("keyup", rt.handleKeyUp);',
+      '    window.addEventListener("blur", rt.clearHeld);',
+      "  }",
+      '  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();',
+      "})();"
+    ].join("\n");
+    async function exportProjectZip() {
+      const cur = getActiveScript();
+      if (!cur) return;
+      const proj = (cur.name.replace(/\.qeto$/i, "") || "qeto-project").replace(/[^\w\-]+/g, "-");
+      const map = {};
+      scripts.forEach(sc => { map[sc.name] = sc.code; });
+      map[cur.name] = editorEl.value;
+      const inline = {}, files = [];
+      for (const n of Object.keys(assetBlobs)) {
+        const buf = new Uint8Array(await assetBlobs[n].arrayBuffer());
+        if (/\.(glb|gltf|obj)$/i.test(n)) {
+          let bin = "";
+          for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+          inline[n] = "data:application/octet-stream;base64," + btoa(bin);
+        } else files.push({ name: proj + "/assets/" + n, data: buf });
+      }
+      const index = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>' + escapeHtml(proj) + '</title>\n<style>\n  body { margin: 0; height: 100vh; overflow: hidden; background: #141414; }\n  .sprite { position: absolute; user-select: none; pointer-events: none; image-rendering: pixelated; transform-origin: center center; }\n</style>\n</head>\n<body>\n<script src="project.js"><\/script>\n<script src="compiler.js"><\/script>\n</body>\n</html>\n';
+      const projectJs = 'window.QETO_BASE = "assets/";\nwindow.QETO_ASSETS = ' + JSON.stringify(inline) + ';\nwindow.QETO_PROJECT = ' + JSON.stringify({ entry: cur.name, scripts: map }) + ';\n';
+      const readme = "# " + proj + "\n\nMade with Qeto.\n\n- index.html starts the project (it runs " + cur.name + " first)\n- compiler.js is the Qeto engine. Any page can use it.\n- project.js holds your scripts\n- assets/ holds your images and videos. 3D models are packed into project.js so they load even when you open index.html straight from a folder.\n\nTo put it online, upload this whole folder to any static host (GitHub Pages, Netlify, itch.io).\n";
+      files.push({ name: proj + "/index.html", data: index }, { name: proj + "/compiler.js", data: QETO_RUNTIME_ENGINE + "\n\n" + QETO_BOOT + "\n" },
+        { name: proj + "/project.js", data: projectJs }, { name: proj + "/README.md", data: readme });
+      triggerDownload(proj + ".zip", makeZip(files), "application/zip");
+      logConsole("Exported " + proj + ".zip (" + Object.keys(map).length + " script(s), " + Object.keys(assetBlobs).length + " file(s))", "ok");
+    }
+    document.getElementById("btn-export-zip").addEventListener("click", exportProjectZip);
+    document.getElementById("btn-assets").addEventListener("click", () => document.getElementById("assets-input").click());
+    document.getElementById("assets-input").addEventListener("change", (e) => {
+      const names = [];
+      Array.from(e.target.files).forEach(f => { addAsset(f); names.push(f.name); });
+      e.target.value = "";
+      if (names.length) logConsole("Added " + names.join(", ") + ". Use the file name in your script, then press Run.", "ok");
+    });
     document.getElementById("btn-package").addEventListener("click", () => packageApp(getActiveScript()));
     document.getElementById("btn-export-html").addEventListener("click", () => downloadScriptAsHtml(getActiveScript()));
 
@@ -2144,7 +2469,8 @@
         ["when clicked", '{[click "button"]}:(add score 1)'],
         ["when touching", '{[touch "player" "coin"]}:(add score 1)'],
         ["when equals", '{[equals score 10]}:(show "win")'],
-        ["every frame", '{[tick]}:(move "player" x:1, y:0)']]],
+        ["every frame", '{[tick]}:(move "player" x:1, y:0)'],
+        ["touching (3D)", '{[touch3d "player" "coin"]}:(remove3d "@b")']]],
       ["Create", "#4c97ff", [
         ["image", '{[create-image] name="player"}:player.png'],
         ["text", '{[create-text] name="label"}:Score: $score'],
@@ -2152,6 +2478,8 @@
         ["box", '{[create-box] name="box"}'],
         ["grid", '{[create-grid] name="grid"}:24'],
         ["3D object", '{[create-3d] name="spinner"}:cube'],
+        ["3D model file", '{[create-3d] name="thing"}:model.glb'],
+        ["video / audio", '{[create-video] name="clip"}:movie.mp4'],
         ["3D camera", '{[create-camera] name="cam"}:60'],
         ["3D model", '{[model] name="shape"}\n  v 0 0.5 0\n  v -0.5 -0.5 0.5\n  v 0.5 -0.5 0.5\n  f 1 2 3\n{[end-model]}']]],
       ["Do", "#9966ff", [
@@ -2159,9 +2487,15 @@
         ["rotate", '(rotate "player" angle:45)'], ["resize", '(resize "player" width:64, height:64)'],
         ["show", '(show "player")'], ["hide", '(hide "player")'], ["remove", '(remove "player")'],
         ["set text", '(set-text "label" "Hello")'], ["style", '(style "box" background:orange, radius:8)'],
-        ["spawn copy", '(spawn "coin" x:random[0,stage_w], y:0)'], ["beep", '(beep 440 150)'], ["alert", '(alert "Hello!")']]],
+        ["spawn copy", '(spawn "coin" x:random[0,stage_w], y:0)'], ["beep", '(beep 440 150)'], ["alert", '(alert "Hello!")'],
+        ["speed", '(speed "ball" x:3, y:2)'], ["bounce", '(bounce "ball")'], ["gravity", '(gravity "player" 0.5)'],
+        ["jump", '(jump "player" 12)'], ["solid", '(solid "platform")'], ["follow", '(follow "enemy" "player" 2)'],
+        ["save", '(save "best" score)'], ["load", '(load best "best")'], ["go to page", '(page "menu")'], ["restart", '(restart)'],
+        ["go to script", '(goto-script "level2.qeto")'], ["play", '(play "clip")'], ["pause", '(pause "clip")'], ["volume", '(volume "clip" 0.5)']]],
       ["Variables", "#ff8c1a", [["set", '(set score 0)'], ["add", '(add score 1)'], ["random", '(random n 1 10)']]],
-      ["3D", "#59c059", [["move 3D", '(move3d "spinner" z:0.1)'], ["rotate 3D", '(rotate3d "spinner" y:1)'], ["look at", '(look-at "cam" "spinner")']]],
+      ["3D", "#59c059", [["move 3D", '(move3d "spinner" z:0.1)'], ["rotate 3D", '(rotate3d "spinner" y:1)'], ["look at", '(look-at "cam" "spinner")'],
+        ["gravity 3D", '(gravity3d "player" 0.02)'], ["jump 3D", '(jump3d "player" 0.3)'],
+        ["chase camera", '(attach "cam" "player" y:3, z:-6)'], ["follow 3D", '(follow3d "enemy" "player" 0.05)']]],
       ["Note", "#8a8a8a", [["comment", '// note']]]
     ];
     const blocksPane = document.getElementById("blocks-pane");
